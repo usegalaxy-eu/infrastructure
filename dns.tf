@@ -172,6 +172,17 @@ resource "aws_route53_record" "osiris-denbi-galaxyproject" {
   records         = ["${var.traefik}"]
 }
 
+resource "aws_route53_record" "osiris-denbi-acme-galaxyproject" {
+  # DNS record for osiris-denbi.galaxyproject.eu, redirected to from
+  # osiris.denbi.de via CNAME DNS record
+  allow_overwrite = true
+  zone_id         = var.zone_galaxyproject_eu
+  name            = "osiris-denbi-acme.galaxyproject.eu"
+  type            = "A"
+  ttl             = "600"
+  records         = ["${var.traefik}"]
+}
+
 # Subdomains are all just CNAMEs for galaxyproject.eu → proxy-external
 variable "subdomain" {
   type = list(string)
