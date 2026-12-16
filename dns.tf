@@ -248,6 +248,15 @@ resource "aws_route53_record" "subdomains" {
   records = ["usegalaxy.eu"]
 }
 
+resource "aws_route53_record" "anubis-usegalaxy" {
+  allow_overwrite = true
+  zone_id         = var.zone_usegalaxy_eu
+  name    = "anubis.usegalaxy.eu"
+  type    = "A"
+  ttl     = "7200"
+  records = ["${var.traefik}"]
+}
+
 # Bare metals
 resource "aws_route53_record" "sn06-galaxyproject" {
   allow_overwrite = true
